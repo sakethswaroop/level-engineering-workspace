@@ -1,0 +1,48 @@
+name: Build and publish Level Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "level-native-app/**"
+      - ".github/workflows/build-android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build Android APK
+        working-directory: level-native-app/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Keep APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: level-android-apk
+          path: level-native-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish downloadable APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="android-apk-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" \
+            "level-native-app/android/app/build/outputs/apk/debug/app-debug.apk#Level Android APK" \
+            --title "Level Android APK build ${GITHUB_RUN_NUMBER}" \
+            --notes "Debug-signed APK for direct installation on Android devices. This is not a Google Play signed release." \
+            --prerelease
