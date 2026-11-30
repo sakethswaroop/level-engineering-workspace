@@ -1,0 +1,17 @@
+{
+  "id":"./",
+  "name":"Level — Engineering Workspace",
+  "short_name":"Level",
+  "description":"Plan engineering study, build practical skills, and keep a steady pace.",
+  "start_url":"./index.html#dashboard",
+  "scope":"./",
+  "display":"standalone",
+  "display_override":["standalone","minimal-ui"],
+  "orientation":"any",
+  "background_color":"#f4f5f8",
+  "theme_color":"#2675f5",
+  "icons":[
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
