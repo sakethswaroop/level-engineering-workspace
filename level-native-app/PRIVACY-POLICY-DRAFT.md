@@ -4,7 +4,7 @@
 
 ## Data handled on this device
 
-The current app stores study plans, progress, notes, theme preferences, and similar app state in local device/browser storage. A selected wallpaper photo is stored locally in IndexedDB. The app source currently contains no account, cloud-sync, or analytics service, and the app does not upload wallpaper photos. Removing the app or clearing its app data may remove this locally stored information.
+The current app stores study plans, progress, profile answers, derived syllabus topics, theme preferences, and similar app state in local device/browser storage. A selected wallpaper photo is stored locally in IndexedDB. When a learner selects PDF, DOCX, TXT, or Markdown notes for a study plan, text extraction and topic selection happen locally in the app. The original file and full extracted text are not uploaded or persisted by the planner; only the derived topic names and daily schedule are saved on the device. Scanned PDFs that contain only images are not OCR-processed. The app source currently contains no account, cloud-sync, or analytics service, and the app does not upload wallpaper photos. Removing the app or clearing its app data may remove this locally stored information.
 
 ## Sharing
 
